@@ -1,11 +1,20 @@
 <?php
+session_start();
 require_once "koneksi.php";
+require_once "auth.php";
 
-$sql = "SELECT * from anggota" ;
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
 
+$sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id DESC"; 
 $hasil = mysqli_query($koneksi, $sql);
-$jumlah= mysqli_num_rows($hasil);
- 
+
+$pesan_db = "";
+$jumlah= 0;
+if ($hasil) {
+    $jumlah= mysqli_num_rows($hasil);
+}else {
+    $pesan_db = mysqli_error($koneksi);
+}
 
 ?>
 
@@ -27,8 +36,15 @@ $jumlah= mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
-    <h1>Data Anggota</h1>
+    <h1>Selamat datang <?= htmlspecialchars($_SESSION['username']) ?></h1>
+    <h1>Data Anggota Perpustakaan</h1>
     <a href="form_anggota.php">Tambah Data</a>
+
+    <form action="logout.php" method="POST" style="display:inline;"
+    onsubmit="return confirm('Yakin ingin Keluar?');">
+    <button type="submit">Logout</button>
+
+ </form>
     <table>
         <tr>
             <th>No</th>
@@ -64,3 +80,4 @@ $jumlah= mysqli_num_rows($hasil);
     <?php mysqli_free_result($hasil); ?>
 </body>
 </html>
+<?php mysqli_close($koneksi); ?>
