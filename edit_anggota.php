@@ -1,18 +1,25 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
-$id = $_GET['id'];
- $query = "SELECT * FROM anggota WHERE id = ?";
 
- $stmt = mysqli_prepare($koneksi, $query );
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+if ($id <= 0) {
+    header("Location: data_anggota.php");
+    exit;
+}
 
- mysqli_stmt_bind_param($stmt, "i", $id);
+$query = "SELECT * FROM anggota WHERE id = ?";
+$stmt = mysqli_prepare($koneksi, $query);
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$data = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
 
- mysqli_stmt_execute($stmt);
-
- $result = mysqli_stmt_get_result($stmt);
-
- $data = mysqli_fetch_assoc($result);
-
+if (!$data) {
+    header("Location: data_anggota.php");
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -32,8 +39,8 @@ $id = $_GET['id'];
     <body>
         <h1>Edit Data Anggota</h1>
         <form action= "proses_update.php" method="POST">
-            <input type= "hidden" name= "id"
-            value= "<?= $data['id']; ?>">
+            <input type="hidden" name="id"
+            value="<?= (int) $data['id']; ?>">
 
             <label for="no_anggota">Nomor Anggota</label>
             <input type="text" id="no_anggota" name="no_anggota"    
@@ -75,3 +82,4 @@ $id = $_GET['id'];
         </form>
 
     </body>
+</html>
