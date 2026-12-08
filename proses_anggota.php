@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 // proses_anggota.php - Memvalidasi data form, lalu menyimpannya dengan INSERT
 
 // Halaman ini hanya boleh dibuka melalui pengiriman form (POST)

@@ -1,5 +1,11 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: data_anggota.php");
+    exit;
+}
 
 $id            = $_POST["id"];
 $no_anggota    = $_POST["no_anggota"];
@@ -10,7 +16,7 @@ $jenis_anggota = $_POST["jenis_anggota"] ;
 $alamat        = $_POST["alamat"] ;
 
 
-$querry = "UPDATE anggota SET
+$query = "UPDATE anggota SET
            no_anggota= ?,
            nama_lengkap= ?,
            email= ?,
@@ -19,7 +25,7 @@ $querry = "UPDATE anggota SET
            alamat= ?
            WHERE id = ?";
 
- $stmt = mysqli_prepare($koneksi, $querry);
+ $stmt = mysqli_prepare($koneksi, $query);
  mysqli_stmt_bind_param(
     $stmt,
     'ssssssi',
@@ -37,7 +43,7 @@ $querry = "UPDATE anggota SET
     header("Location: data_anggota.php");
     exit;
  } else {
-    die("Gagal menghapus data: " . mysqli_stmt_error($stmt));
+    die("Gagal memperbarui data: " . mysqli_stmt_error($stmt));
  }
 
 

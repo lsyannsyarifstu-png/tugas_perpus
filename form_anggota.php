@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 // form_anggota.php - Form pendaftaran anggota perpustakaan kampus
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>

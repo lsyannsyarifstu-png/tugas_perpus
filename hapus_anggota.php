@@ -1,10 +1,24 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
 
-$id = $_POST['id'];
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: data_anggota.php");
+    exit;
+}
+
+$id = isset($_POST['id']) ? trim($_POST['id']) : "";
+if ($id === "" || !ctype_digit($id)) {
+    header("Location: data_anggota.php?status=id_tidak_valid");
+    exit;
+}
+$id = (int) $id;
 
 
 //membuat quer delete
+$status = "gagal";
+$pesan_db = "";
+
 $query ="DELETE FROM anggota WHERE id = ?";
 //menyiapkan statement
 $stmt = mysqli_prepare($koneksi, $query);
